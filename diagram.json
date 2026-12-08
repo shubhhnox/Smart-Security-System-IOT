@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "author": "Smart Security System",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -130, "left": -180, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 20, "left": -180, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led2", "top": 110, "left": -180, "attrs": { "color": "red" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -60, "left": 180, "attrs": { "volume": "0.5" } }
+  ],
+  "connections": [
+    [ "pir1:VCC", "esp:5V", "red", [ "v20", "h-70", "v270" ] ],
+    [ "pir1:OUT", "esp:13", "purple", [ "v35", "h-45", "v200" ] ],
+    [ "pir1:GND", "esp:GND.1", "black", [ "v50", "h-20", "v195" ] ],
+    [ "led1:A", "esp:14", "green", [ "v20", "h85", "v55" ] ],
+    [ "led1:C", "esp:GND.1", "black", [ "v35", "h55", "v65" ] ],
+    [ "led2:A", "esp:27", "orange", [ "v15", "h70", "v-50" ] ],
+    [ "led2:C", "esp:GND.1", "black", [ "v30", "h40", "v-15" ] ],
+    [ "bz1:1", "esp:GND.2", "black", [ "v30", "h-80" ] ],
+    [ "bz1:2", "esp:12", "blue", [ "v220", "h-265", "v-55" ] ]
+  ],
+  "dependencies": {}
+}
